@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>欢迎访问本网页</title>
+    <style>
+        :root{--bg1:#4facfe;--bg2:#00f2fe;--card:rgba(255,255,255,0.08);}
+        *{box-sizing:border-box}
+        body{
+            margin:0;
+            min-height:100vh;
+            font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+            background:linear-gradient(135deg,var(--bg1),var(--bg2));
+            color:#fff;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+        .welcome {
+            width:min(720px,92%);
+            padding:2.2rem;
+            text-align:center;
+            background:var(--card);
+            border-radius:12px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.25);
+            backdrop-filter:blur(6px);
+        }
+        h1{margin:0 0 .5rem;font-size:2rem;letter-spacing:.4px}
+        p{margin:0 0 1.2rem;opacity:.95}
+        .btn {
+            display:inline-block;
+            padding:.6rem 1rem;
+            color:#fff;
+            text-decoration:none;
+            border-radius:8px;
+            background:rgba(255,255,255,0.12);
+            border:1px solid rgba(255,255,255,0.14);
+            font-weight:600;
+            transition:transform .18s, box-shadow .18s, opacity .18s;
+        }
+        .btn:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,0.18)}
+        @media (max-width:480px){h1{font-size:1.4rem}}
+        main{width:100%;max-width:980px;margin:2rem auto;padding:1rem;display:none}
+        main section{background:#fff;border-radius:8px;padding:1rem;color:#111}
+    </style>
+</head>
+<body>
+    <div class="welcome" role="main" aria-labelledby="title">
+        <h1 id="title">欢迎访问本网页</h1>
+        <p>欢迎来到本站。这是一个最基础的标准 HTML 欢迎界面。</p>
+        <a id="enter" class="btn" href="#content">进入网站</a>
+    </div>
+
+    <main id="content" aria-live="polite">
+        <section>
+            <h2>网站还在施工当中</h2>
+            <p>感谢您的耐心等待！本站内容正在积极建设中，敬请期待更多精彩内容的到来。</p>
+        </section>
+    </main>
+
+    <script>
+        // 简单的欢迎动画：点击按钮隐藏欢迎界面并显示内容
+        document.getElementById('enter').addEventListener('click', function(e){
+            e.preventDefault();
+            const welcome = document.querySelector('.welcome');
+            welcome.style.transition = 'opacity .4s, transform .4s';
+            welcome.style.opacity = '0';
+            welcome.style.transform = 'translateY(-10px) scale(.99)';
+            setTimeout(()=> {
+                welcome.style.display = 'none';
+                const content = document.getElementById('content');
+                content.style.display = 'block';
+                content.scrollIntoView({behavior:'smooth'});
+            }, 420);
+        });
+    </script>
+</body>
+</html>
